@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Muski ❤ Sarthak</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .envelope {
+      width: 260px;
+      height: 180px;
+      background: #ff6f91;
+      position: relative;
+      cursor: pointer;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ff4d6d;
+      transform-origin: top;
+      transition: transform 1s;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 15px;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .buttons {
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 22px;
+      margin: 5px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yesBtn { background: #ff4d6d; color: white; }
+    #noBtn { background: #aaa; color: white; position: absolute; }
+
+    .result {
+      position: absolute;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      top: -20px;
+      color: red;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(800px); opacity: 0; }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-900px); }
+    }
+
+    #page2 {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap" id="flap"></div>
+  <div class="letter" id="letter">
+    <h2>Sarthak 💖</h2>
+    <p>Will you be my Valentine babyyyyy?</p>
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClick(event)">Yes</button>
+      <button id="noBtn" onmouseover="moveNo()" onclick="noClick(event)">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="result" id="result"></div>
+
+<div id="page2">
+  <div>
+    <h1>My Love Letter 💌</h1>
+    <p>Dear Sarthak,</p>
+    <p>You are the best thing that ever happened to me. I promise to love you more every single day. Thank you for being mine. Forever yours, Muski 💕</p>
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.getElementById('flap').style.transform = 'rotateX(180deg)';
+  document.getElementById('letter').style.opacity = '1';
+}
+
+function yesClick(e) {
+  e.stopPropagation();
+  let result = document.getElementById('result');
+  result.style.display = 'block';
+  result.innerHTML = '<h1>Yayyy Sarthak said YES 😘💖</h1><img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="200">';
+
+  for(let i=0;i<20;i++){
+    let h=document.createElement('div');
+    h.innerHTML='❤';
+    h.className='heart';
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=(Math.random()*20+15)+'px';
+    document.body.appendChild(h);
+  }
+
+  for(let i=0;i<10;i++){
+    let b=document.createElement('img');
+    b.src='https://i.imgur.com/6X4JZQF.png';
+    b.className='balloon';
+    b.style.left=Math.random()*100+'%';
+    document.body.appendChild(b);
+  }
+
+  setTimeout(()=>{
+    document.getElementById('page2').style.display='flex';
+  },3000);
+}
+
+function noClick(e) {
+  e.stopPropagation();
+  let result = document.getElementById('result');
+  result.style.display = 'block';
+  result.innerHTML = '<h1>Awww 😢</h1><p>Please say yes naaa Sarthak 🥺</p><img src="https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif" width="200">';
+}
+
+function moveNo(){
+  let btn=document.getElementById('noBtn');
+  btn.style.left=Math.random()*200+'px';
+  btn.style.top=Math.random()*150+'px';
+}
+</script>
+
+</body>
+</html>
